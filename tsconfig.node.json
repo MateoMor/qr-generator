@@ -10,7 +10,7 @@
       "node"
     ],
     "skipLibCheck": true,
-    "module": "nodenext",
+    "module": "esnext",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
@@ -19,7 +19,8 @@
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
-    "strict": true
+    "strict": true,
+    "moduleResolution": "bundler"
   },
   "include": [
     "vite.config.ts",
