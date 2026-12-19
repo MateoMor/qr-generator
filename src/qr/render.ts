@@ -1,4 +1,5 @@
 import QRCodeStyling, { type Options } from 'qr-code-styling'
+import { iconById, iconDataUrl } from '../icons'
 import { measure } from '../lib/capacity'
 import { resolveEcLevel, toQrCodeStylingOptions, type Style } from '../lib/style'
 
@@ -7,7 +8,17 @@ export function buildOptions(text: string, style: Style, sizePx: number): Option
   if (!text) return null
   const cap = measure(text, resolveEcLevel(style))
   if (!cap.ok) return null
-  return toQrCodeStylingOptions(style, text, sizePx, cap.modules)
+  return toQrCodeStylingOptions(withResolvedLogo(style), text, sizePx, cap.modules)
+}
+
+/** Built-in icons are re-rendered so generic ones follow the current dot color. */
+export function withResolvedLogo(style: Style): Style {
+  const logo = style.logo
+  if (logo?.kind !== 'icon') return style
+  const icon = iconById(logo.iconId)
+  if (!icon) return style
+  const tint = style.dots.gradient?.from ?? style.dots.color
+  return { ...style, logo: { ...logo, src: iconDataUrl(icon, tint) } }
 }
 
 export async function renderBlob(
