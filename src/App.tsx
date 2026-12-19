@@ -4,6 +4,7 @@ import { Layout } from './components/Layout'
 import { PreviewPanel } from './components/preview/PreviewPanel'
 import { ColorsSection } from './components/style/ColorsSection'
 import { LogoSection } from './components/style/LogoSection'
+import { SavedStylesSection } from './components/style/SavedStylesSection'
 import { CornersSection, DotsSection } from './components/style/ShapeSections'
 import { SizeSection } from './components/style/SizeSection'
 import './components/style/style.css'
@@ -21,6 +22,7 @@ export default function App() {
             <ColorsSection />
             <LogoSection />
             <SizeSection />
+            <SavedStylesSection />
           </>
         }
         preview={<PreviewPanel />}
