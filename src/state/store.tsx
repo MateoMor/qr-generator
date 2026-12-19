@@ -1,4 +1,14 @@
-import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import { measure, type Capacity, type EcLevel } from '../lib/capacity'
 import { defaultFields, encode, type ContentType, type FieldsByType } from '../lib/encode'
 import { browserStorage, createStorage, type AppStorage } from '../lib/storage'
@@ -21,7 +31,8 @@ type Action =
 
 export const EXPORT_MIN = 128
 export const EXPORT_MAX = 4096
-export const clampExportSize = (n: number) => Math.min(EXPORT_MAX, Math.max(EXPORT_MIN, Math.round(n) || EXPORT_MIN))
+export const clampExportSize = (n: number) =>
+  Math.min(EXPORT_MAX, Math.max(EXPORT_MIN, Math.round(n) || EXPORT_MIN))
 
 function reducer(state: AppState, a: Action): AppState {
   switch (a.kind) {
@@ -30,7 +41,10 @@ function reducer(state: AppState, a: Action): AppState {
     case 'setFields':
       return {
         ...state,
-        fieldsByType: { ...state.fieldsByType, [a.type]: { ...state.fieldsByType[a.type], ...a.patch } },
+        fieldsByType: {
+          ...state.fieldsByType,
+          [a.type]: { ...state.fieldsByType[a.type], ...a.patch },
+        },
       }
     case 'updateStyle':
       return { ...state, style: a.fn(state.style) }
@@ -43,7 +57,10 @@ function reducer(state: AppState, a: Action): AppState {
 
 type Ctx = {
   state: AppState
+  /** The encoded content, always current (used for downloads). */
   text: string
+  /** Lags behind `text` while typing fast; drives the preview, capacity and scan so input never stalls. */
+  previewText: string
   ec: EcLevel
   capacity: Capacity
   storage: AppStorage
@@ -87,13 +104,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     () => encode(state.type, state.fieldsByType[state.type] as never),
     [state.type, state.fieldsByType],
   )
+  const previewText = useDeferredValue(text)
   const ec = resolveEcLevel(state.style)
-  const capacity = useMemo(() => measure(text, ec), [text, ec])
+  const capacity = useMemo(() => measure(previewText, ec), [previewText, ec])
 
   const value = useMemo<Ctx>(
     () => ({
       state,
       text,
+      previewText,
       ec,
       capacity,
       storage,
@@ -106,7 +125,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setExportSize: (size) => dispatch({ kind: 'setExportSize', size }),
       reportStorageResult: setStorageOk,
     }),
-    [state, text, ec, capacity, storage, storageOk],
+    [state, text, previewText, ec, capacity, storage, storageOk],
   )
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>
 }

@@ -4,7 +4,15 @@ import { Field } from '../ui'
 const HEX = /^#[0-9a-f]{6}$/i
 
 /** Native color picker plus a hex field; the hex field only commits valid values. */
-export function ColorInput({ label, value, onChange }: { label: string; value: string; onChange: (hex: string) => void }) {
+export function ColorInput({
+  label,
+  value,
+  onChange,
+}: {
+  label: string
+  value: string
+  onChange: (hex: string) => void
+}) {
   const [draft, setDraft] = useState(value)
   useEffect(() => setDraft(value), [value])
 

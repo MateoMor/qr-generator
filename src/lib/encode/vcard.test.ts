@@ -3,7 +3,13 @@ import { emptyContact, encodeVcard, isEmptyVcard } from './vcard'
 
 describe('encodeVcard', () => {
   it('builds a vCard 3.0 with CRLF and only filled fields', () => {
-    const out = encodeVcard({ ...emptyContact, firstName: 'Ana', lastName: 'Gómez', phone: '+57 300', email: 'ana@x.co' })
+    const out = encodeVcard({
+      ...emptyContact,
+      firstName: 'Ana',
+      lastName: 'Gómez',
+      phone: '+57 300',
+      email: 'ana@x.co',
+    })
     expect(out).toBe(
       [
         'BEGIN:VCARD',

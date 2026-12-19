@@ -1,7 +1,8 @@
 import type { Capacity, EcLevel } from './capacity'
 import { resolveEcLevel, type Style } from './style'
 
-export type WarningCode = 'low-contrast' | 'inverted' | 'logo-too-large' | 'too-dense' | 'transparent-bg'
+export type WarningCode =
+  'low-contrast' | 'inverted' | 'logo-too-large' | 'too-dense' | 'transparent-bg'
 export type Warning = { code: WarningCode; severity: 'risk' | 'note'; message: string }
 
 /** Largest logo (qr-code-styling imageSize coefficient) considered safe per EC level. Tunable. */
@@ -29,8 +30,12 @@ export function contrastRatio(a: string, b: string): number {
 
 /** Every color that draws modules: dot color (or both gradient stops) plus explicit eye colors. */
 function foregroundColors(style: Style): string[] {
-  const dots = style.dots.gradient ? [style.dots.gradient.from, style.dots.gradient.to] : [style.dots.color]
-  const eyes = [style.corners.square.color, style.corners.dot.color].filter((c): c is string => c !== null)
+  const dots = style.dots.gradient
+    ? [style.dots.gradient.from, style.dots.gradient.to]
+    : [style.dots.color]
+  const eyes = [style.corners.square.color, style.corners.dot.color].filter(
+    (c): c is string => c !== null,
+  )
   return [...dots, ...eyes]
 }
 
@@ -45,7 +50,8 @@ export function runChecks(style: Style, capacity: Capacity): Warning[] {
     warnings.push({
       code: 'inverted',
       severity: 'risk',
-      message: 'Dots are lighter than the background. Many phone scanners can’t read inverted codes.',
+      message:
+        'Dots are lighter than the background. Many phone scanners can’t read inverted codes.',
     })
   }
   const worst = Math.min(...fg.map((c) => contrastRatio(c, bg)))

@@ -8,7 +8,8 @@ export async function decodeFile(path: string): Promise<string | null> {
   if (!prepared) {
     prepareZXingModule({
       overrides: {
-        wasmBinary: readFileSync('node_modules/zxing-wasm/dist/reader/zxing_reader.wasm').buffer as ArrayBuffer,
+        wasmBinary: readFileSync('node_modules/zxing-wasm/dist/reader/zxing_reader.wasm')
+          .buffer as ArrayBuffer,
       },
     })
     prepared = true

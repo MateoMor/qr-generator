@@ -7,11 +7,17 @@ import { renderBlob } from './render'
 // Serve the reader wasm from our own bundle; by default zxing-wasm fetches it from jsDelivr.
 prepareZXingModule({
   overrides: {
-    locateFile: (path: string, prefix: string) => (path.endsWith('.wasm') ? wasmUrl : prefix + path),
+    locateFile: (path: string, prefix: string) =>
+      path.endsWith('.wasm') ? wasmUrl : prefix + path,
   },
 })
 
-const READER: ReaderOptions = { formats: ['QRCode'], tryHarder: true, tryInvert: false, maxNumberOfSymbols: 1 }
+const READER: ReaderOptions = {
+  formats: ['QRCode'],
+  tryHarder: true,
+  tryInvert: false,
+  maxNumberOfSymbols: 1,
+}
 
 export const FULL_SIZE = 1024
 export const SMALL_SIZE = 300
@@ -39,7 +45,10 @@ async function decode(pixels: ImageData): Promise<DecodeResult> {
  * Render the code once at full size, then decode it at full size and scaled down to
  * SMALL_SIZE (approximating a phone camera at a distance).
  */
-export async function scanTest(text: string, style: Style): Promise<{ full: DecodeResult; small: DecodeResult }> {
+export async function scanTest(
+  text: string,
+  style: Style,
+): Promise<{ full: DecodeResult; small: DecodeResult }> {
   const blob = await renderBlob(text, style, FULL_SIZE, 'png')
   if (!blob) return { full: { ok: false }, small: { ok: false } }
   const bitmap = await createImageBitmap(blob)

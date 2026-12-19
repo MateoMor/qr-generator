@@ -6,7 +6,15 @@ import { encodeUrl, isEmptyUrl, type UrlFields } from './url'
 import { emptyContact, encodeVcard, isEmptyVcard, type ContactFields } from './vcard'
 import { encodeWifi, isEmptyWifi, type WifiFields } from './wifi'
 
-export type { ContactFields, EmailFields, PhoneFields, SmsFields, TextFields, UrlFields, WifiFields }
+export type {
+  ContactFields,
+  EmailFields,
+  PhoneFields,
+  SmsFields,
+  TextFields,
+  UrlFields,
+  WifiFields,
+}
 export type { WifiSecurity } from './wifi'
 
 export type FieldsByType = {
@@ -20,7 +28,15 @@ export type FieldsByType = {
 }
 export type ContentType = keyof FieldsByType
 
-export const CONTENT_TYPES: ContentType[] = ['url', 'text', 'wifi', 'contact', 'email', 'phone', 'sms']
+export const CONTENT_TYPES: ContentType[] = [
+  'url',
+  'text',
+  'wifi',
+  'contact',
+  'email',
+  'phone',
+  'sms',
+]
 
 export const CONTENT_LABELS: Record<ContentType, string> = {
   url: 'URL',

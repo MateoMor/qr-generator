@@ -1,17 +1,40 @@
 import { Contact, Link, Mail, MapPin, MessageSquare, Phone, Wifi } from 'lucide-static'
-import { siFacebook, siInstagram, siTelegram, siTiktok, siWhatsapp, siX, siYoutube } from 'simple-icons'
+import {
+  siFacebook,
+  siInstagram,
+  siTelegram,
+  siTiktok,
+  siWhatsapp,
+  siX,
+  siYoutube,
+} from 'simple-icons'
 
 /**
  * Built-in logo icons. Generic glyphs from Lucide (ISC), brand glyphs from Simple Icons (CC0).
  * Brand icons are trademarks of their owners, used for identification only.
  * (LinkedIn is absent: both libraries removed it at LinkedIn's request.)
  */
-export type IconDef = { id: string; label: string; kind: 'generic' | 'brand'; inner: string; color?: string }
+export type IconDef = {
+  id: string
+  label: string
+  kind: 'generic' | 'brand'
+  inner: string
+  color?: string
+}
 
 /** Inner markup of a Lucide SVG string (everything between the <svg> tags). */
-const lucideInner = (svg: string) => svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim()
+const lucideInner = (svg: string) =>
+  svg
+    .replace(/^[\s\S]*?<svg[^>]*>/, '')
+    .replace(/<\/svg>\s*$/, '')
+    .trim()
 
-const generic = (id: string, label: string, svg: string): IconDef => ({ id, label, kind: 'generic', inner: lucideInner(svg) })
+const generic = (id: string, label: string, svg: string): IconDef => ({
+  id,
+  label,
+  kind: 'generic',
+  inner: lucideInner(svg),
+})
 const brand = (id: string, label: string, icon: { path: string; hex: string }): IconDef => ({
   id,
   label,

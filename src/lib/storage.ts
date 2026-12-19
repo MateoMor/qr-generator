@@ -9,7 +9,8 @@ export const KEYS = {
 
 export type SavedStyle = { id: string; name: string; style: Style; createdAt: number }
 
-const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
+const isObj = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v)
 
 /** Merge a stored style over the defaults so older or partial data still loads. */
 export function normalizeStyle(raw: unknown): Style | null {
@@ -20,7 +21,10 @@ export function normalizeStyle(raw: unknown): Style | null {
     ...r,
     dots: { ...DEFAULT_STYLE.dots, ...(isObj(r.dots) ? r.dots : {}) },
     corners: {
-      square: { ...DEFAULT_STYLE.corners.square, ...(isObj(r.corners?.square) ? r.corners.square : {}) },
+      square: {
+        ...DEFAULT_STYLE.corners.square,
+        ...(isObj(r.corners?.square) ? r.corners.square : {}),
+      },
       dot: { ...DEFAULT_STYLE.corners.dot, ...(isObj(r.corners?.dot) ? r.corners.dot : {}) },
     },
     background: { ...DEFAULT_STYLE.background, ...(isObj(r.background) ? r.background : {}) },
@@ -59,7 +63,9 @@ export function createStorage(storage: Storage | null) {
     return raw.flatMap((item) => {
       if (!isObj(item) || typeof item.id !== 'string' || typeof item.name !== 'string') return []
       const style = normalizeStyle(item.style)
-      return style ? [{ id: item.id, name: item.name, style, createdAt: Number(item.createdAt) || 0 }] : []
+      return style
+        ? [{ id: item.id, name: item.name, style, createdAt: Number(item.createdAt) || 0 }]
+        : []
     })
   }
 
@@ -82,8 +88,15 @@ export function createStorage(storage: Storage | null) {
       return write(KEYS.saved, next)
     },
     renameSaved: (id: string, name: string) =>
-      write(KEYS.saved, listSaved().map((s) => (s.id === id ? { ...s, name } : s))),
-    removeSaved: (id: string) => write(KEYS.saved, listSaved().filter((s) => s.id !== id)),
+      write(
+        KEYS.saved,
+        listSaved().map((s) => (s.id === id ? { ...s, name } : s)),
+      ),
+    removeSaved: (id: string) =>
+      write(
+        KEYS.saved,
+        listSaved().filter((s) => s.id !== id),
+      ),
   }
 }
 

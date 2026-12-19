@@ -8,4 +8,5 @@ export function cleanNumber(raw: string): string {
 
 export const isEmptyPhone = (f: PhoneFields) => cleanNumber(f.number).replace('+', '') === ''
 
-export const encodePhone = (f: PhoneFields) => (isEmptyPhone(f) ? '' : `tel:${cleanNumber(f.number)}`)
+export const encodePhone = (f: PhoneFields) =>
+  isEmptyPhone(f) ? '' : `tel:${cleanNumber(f.number)}`

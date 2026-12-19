@@ -50,7 +50,10 @@ export function LogoSection() {
     }
     try {
       const src = await loadLogoFile(file)
-      updateStyle((s) => ({ ...s, logo: { ...LOGO_DEFAULTS, ...(s.logo ?? {}), src, kind: 'upload', iconId: undefined } }))
+      updateStyle((s) => ({
+        ...s,
+        logo: { ...LOGO_DEFAULTS, ...(s.logo ?? {}), src, kind: 'upload', iconId: undefined },
+      }))
     } catch {
       setError('That image could not be read.')
     }
@@ -75,7 +78,11 @@ export function LogoSection() {
             }}
           />
           {logo && (
-            <button type="button" className="btn small ghost danger" onClick={() => updateStyle((s) => ({ ...s, logo: null }))}>
+            <button
+              type="button"
+              className="btn small ghost danger"
+              onClick={() => updateStyle((s) => ({ ...s, logo: null }))}
+            >
               Remove logo
             </button>
           )}
@@ -99,7 +106,13 @@ export function LogoSection() {
                     updateStyle((s) => ({
                       ...s,
                       // src is re-rendered at draw time (see withResolvedLogo); keep a copy for saved styles.
-                      logo: { ...LOGO_DEFAULTS, ...(s.logo ?? {}), kind: 'icon', iconId: icon.id, src: '' },
+                      logo: {
+                        ...LOGO_DEFAULTS,
+                        ...(s.logo ?? {}),
+                        kind: 'icon',
+                        iconId: icon.id,
+                        src: '',
+                      },
                     }))
                   }
                   dangerouslySetInnerHTML={{ __html: iconSvg(icon, tint) }}
@@ -123,7 +136,9 @@ export function LogoSection() {
               max={0.5}
               step={0.01}
               format={(v) => `${Math.round(v * 100)}%`}
-              onChange={(size) => updateStyle((s) => (s.logo ? { ...s, logo: { ...s.logo, size } } : s))}
+              onChange={(size) =>
+                updateStyle((s) => (s.logo ? { ...s, logo: { ...s.logo, size } } : s))
+              }
               hint={
                 <span className={logo.size > safe + 1e-9 ? 'error-text' : ''}>
                   Safe up to {Math.round(safe * 100)}% at error correction {ec}.
@@ -137,12 +152,16 @@ export function LogoSection() {
               max={20}
               step={1}
               format={(v) => `${v}px`}
-              onChange={(margin) => updateStyle((s) => (s.logo ? { ...s, logo: { ...s.logo, margin } } : s))}
+              onChange={(margin) =>
+                updateStyle((s) => (s.logo ? { ...s, logo: { ...s.logo, margin } } : s))
+              }
             />
             <Toggle
               label="Hide dots behind logo"
               checked={logo.hideBackgroundDots}
-              onChange={(hideBackgroundDots) => updateStyle((s) => (s.logo ? { ...s, logo: { ...s.logo, hideBackgroundDots } } : s))}
+              onChange={(hideBackgroundDots) =>
+                updateStyle((s) => (s.logo ? { ...s, logo: { ...s.logo, hideBackgroundDots } } : s))
+              }
             />
           </>
         )}

@@ -1,9 +1,21 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_STYLE, quietZoneMarginPx, resolveEcLevel, toQrCodeStylingOptions, type Style } from './style'
+import {
+  DEFAULT_STYLE,
+  quietZoneMarginPx,
+  resolveEcLevel,
+  toQrCodeStylingOptions,
+  type Style,
+} from './style'
 
 const withLogo: Style = {
   ...DEFAULT_STYLE,
-  logo: { src: 'data:image/png;base64,AAA', kind: 'upload', size: 0.3, margin: 4, hideBackgroundDots: true },
+  logo: {
+    src: 'data:image/png;base64,AAA',
+    kind: 'upload',
+    size: 0.3,
+    margin: 4,
+    hideBackgroundDots: true,
+  },
 }
 
 describe('resolveEcLevel', () => {
@@ -69,20 +81,33 @@ describe('toQrCodeStylingOptions', () => {
   it('explicit corner colors drop the gradient', () => {
     const style: Style = {
       ...DEFAULT_STYLE,
-      corners: { square: { type: 'extra-rounded', color: '#ff0000' }, dot: { type: 'dot', color: '#00ff00' } },
+      corners: {
+        square: { type: 'extra-rounded', color: '#ff0000' },
+        dot: { type: 'dot', color: '#00ff00' },
+      },
     }
     const o = toQrCodeStylingOptions(style, 'x', 300, 21)
     expect(o.cornersSquareOptions).toEqual({ type: 'extra-rounded', color: '#ff0000' })
     expect(o.cornersDotOptions).toEqual({ type: 'dot', color: '#00ff00' })
   })
   it('transparent background', () => {
-    const o = toQrCodeStylingOptions({ ...DEFAULT_STYLE, background: { color: '#ffffff', transparent: true } }, 'x', 300, 21)
+    const o = toQrCodeStylingOptions(
+      { ...DEFAULT_STYLE, background: { color: '#ffffff', transparent: true } },
+      'x',
+      300,
+      21,
+    )
     expect(o.backgroundOptions?.color).toBe('rgba(0,0,0,0)')
   })
   it('logo maps to image options and H level', () => {
     const o = toQrCodeStylingOptions(withLogo, 'x', 300, 21)
     expect(o.image).toBe(withLogo.logo!.src)
-    expect(o.imageOptions).toMatchObject({ imageSize: 0.3, margin: 4, hideBackgroundDots: true, saveAsBlob: true })
+    expect(o.imageOptions).toMatchObject({
+      imageSize: 0.3,
+      margin: 4,
+      hideBackgroundDots: true,
+      saveAsBlob: true,
+    })
     expect(o.qrOptions?.errorCorrectionLevel).toBe('H')
   })
 })

@@ -1,7 +1,7 @@
 import { useApp } from '../../state/store'
 
 export function CapacityMeter() {
-  const { capacity, text, ec } = useApp()
+  const { capacity, previewText: text, ec } = useApp()
   if (!text) return null
 
   if (!capacity.ok) {
@@ -11,7 +11,8 @@ export function CapacityMeter() {
           <span style={{ width: '100%' }} />
         </div>
         <p>
-          Too long: {capacity.bytes.toLocaleString()} bytes is more than a QR code can hold at error correction {ec}.
+          Too long: {capacity.bytes.toLocaleString()} bytes is more than a QR code can hold at error
+          correction {ec}.
         </p>
       </div>
     )

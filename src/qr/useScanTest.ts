@@ -4,7 +4,8 @@ import { runChecks } from '../lib/checks'
 import type { Style } from '../lib/style'
 import { verdict, type Verdict } from '../lib/verdict'
 
-export type ScanState = { status: 'idle' } | { status: 'checking' } | { status: 'done'; verdict: Verdict }
+export type ScanState =
+  { status: 'idle' } | { status: 'checking' } | { status: 'done'; verdict: Verdict }
 
 export const SCAN_DEBOUNCE_MS = 300
 
@@ -25,7 +26,10 @@ export function useScanTest(text: string, style: Style, capacity: Capacity): Sca
         const { scanTest } = await import('./scan') // loads the wasm lazily
         const { full, small } = await scanTest(text, style)
         if (id !== runId.current) return
-        setState({ status: 'done', verdict: verdict(text, full, small, runChecks(style, capacity)) })
+        setState({
+          status: 'done',
+          verdict: verdict(text, full, small, runChecks(style, capacity)),
+        })
       } catch (err) {
         if (id !== runId.current) return
         console.error('[scan]', err)

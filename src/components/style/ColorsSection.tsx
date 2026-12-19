@@ -11,7 +11,11 @@ export function ColorsSection() {
   const eyesSame = corners.square.color === null && corners.dot.color === null
 
   const setGradient = (patch: Partial<GradientSpec>) =>
-    updateStyle((s) => (s.dots.gradient ? { ...s, dots: { ...s.dots, gradient: { ...s.dots.gradient, ...patch } } } : s))
+    updateStyle((s) =>
+      s.dots.gradient
+        ? { ...s, dots: { ...s.dots, gradient: { ...s.dots.gradient, ...patch } } }
+        : s,
+    )
 
   return (
     <Section title="Colors">
@@ -24,16 +28,26 @@ export function ColorsSection() {
               ...s,
               dots: {
                 ...s.dots,
-                gradient: on ? { type: 'linear', rotationDeg: 45, from: s.dots.color, to: '#3b5bdb' } : null,
+                gradient: on
+                  ? { type: 'linear', rotationDeg: 45, from: s.dots.color, to: '#3b5bdb' }
+                  : null,
               },
             }))
           }
         />
         {g === null ? (
-          <ColorInput label="Dots" value={dots.color} onChange={(color) => updateStyle((s) => ({ ...s, dots: { ...s.dots, color } }))} />
+          <ColorInput
+            label="Dots"
+            value={dots.color}
+            onChange={(color) => updateStyle((s) => ({ ...s, dots: { ...s.dots, color } }))}
+          />
         ) : (
           <div className="form-grid two">
-            <ColorInput label="Gradient start" value={g.from} onChange={(from) => setGradient({ from })} />
+            <ColorInput
+              label="Gradient start"
+              value={g.from}
+              onChange={(from) => setGradient({ from })}
+            />
             <ColorInput label="Gradient end" value={g.to} onChange={(to) => setGradient({ to })} />
             <Select
               label="Gradient type"
@@ -62,13 +76,17 @@ export function ColorsSection() {
           <ColorInput
             label="Background"
             value={background.color}
-            onChange={(color) => updateStyle((s) => ({ ...s, background: { ...s.background, color } }))}
+            onChange={(color) =>
+              updateStyle((s) => ({ ...s, background: { ...s.background, color } }))
+            }
           />
           <div className="field align-end">
             <Toggle
               label="Transparent background"
               checked={background.transparent}
-              onChange={(transparent) => updateStyle((s) => ({ ...s, background: { ...s.background, transparent } }))}
+              onChange={(transparent) =>
+                updateStyle((s) => ({ ...s, background: { ...s.background, transparent } }))
+              }
             />
           </div>
         </div>
@@ -80,8 +98,14 @@ export function ColorsSection() {
             updateStyle((s) => ({
               ...s,
               corners: {
-                square: { ...s.corners.square, color: same ? null : (s.dots.gradient?.from ?? s.dots.color) },
-                dot: { ...s.corners.dot, color: same ? null : (s.dots.gradient?.from ?? s.dots.color) },
+                square: {
+                  ...s.corners.square,
+                  color: same ? null : (s.dots.gradient?.from ?? s.dots.color),
+                },
+                dot: {
+                  ...s.corners.dot,
+                  color: same ? null : (s.dots.gradient?.from ?? s.dots.color),
+                },
               },
             }))
           }
@@ -91,12 +115,22 @@ export function ColorsSection() {
             <ColorInput
               label="Eye frame"
               value={corners.square.color ?? dots.color}
-              onChange={(color) => updateStyle((s) => ({ ...s, corners: { ...s.corners, square: { ...s.corners.square, color } } }))}
+              onChange={(color) =>
+                updateStyle((s) => ({
+                  ...s,
+                  corners: { ...s.corners, square: { ...s.corners.square, color } },
+                }))
+              }
             />
             <ColorInput
               label="Eye center"
               value={corners.dot.color ?? dots.color}
-              onChange={(color) => updateStyle((s) => ({ ...s, corners: { ...s.corners, dot: { ...s.corners.dot, color } } }))}
+              onChange={(color) =>
+                updateStyle((s) => ({
+                  ...s,
+                  corners: { ...s.corners, dot: { ...s.corners.dot, color } },
+                }))
+              }
             />
           </div>
         )}

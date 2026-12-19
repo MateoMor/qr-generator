@@ -16,7 +16,10 @@ test('style and type are restored after reload, content is not', async ({ page }
   await page.reload()
   await expect(page.getByRole('tab', { name: 'Wi-Fi' })).toHaveAttribute('aria-selected', 'true')
   await expect(tb(page, 'Network name (SSID)')).toHaveValue('')
-  await expect(page.getByRole('button', { name: 'Rounded', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Rounded', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
   await open(page, 'Colors')
   await expect(tb(page, 'Dots')).toHaveValue('#123456')
 
@@ -41,7 +44,10 @@ test('save, reset and apply a named style', async ({ page }) => {
   await expect(tb(page, 'Dots')).toHaveValue('#000000')
   await page.getByRole('button', { name: 'Apply Brand' }).click()
   await expect(tb(page, 'Dots')).toHaveValue('#aa0055')
-  await expect(page.getByRole('button', { name: 'Classy', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Classy', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
 
   // rename and delete (inline confirmation, no browser dialog)
   await page.getByRole('button', { name: 'Rename Brand' }).click()

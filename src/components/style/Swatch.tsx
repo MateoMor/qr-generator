@@ -40,7 +40,14 @@ export function Swatch({
   }, [key])
 
   return (
-    <button type="button" className={`swatch${selected ? ' on' : ''}`} aria-pressed={selected} aria-label={label} title={label} onClick={onSelect}>
+    <button
+      type="button"
+      className={`swatch${selected ? ' on' : ''}`}
+      aria-pressed={selected}
+      aria-label={label}
+      title={label}
+      onClick={onSelect}
+    >
       <span className={`swatch-img focus-${focus}`} aria-hidden>
         <span ref={ref} />
       </span>

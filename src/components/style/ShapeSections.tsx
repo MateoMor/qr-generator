@@ -18,7 +18,11 @@ const DOT_LABELS: Record<DotType, string> = {
   classy: 'Classy',
   'classy-rounded': 'Classy rounded',
 }
-const SQUARE_LABELS: Record<CornerSquareType, string> = { square: 'Square', dot: 'Circle', 'extra-rounded': 'Rounded' }
+const SQUARE_LABELS: Record<CornerSquareType, string> = {
+  square: 'Square',
+  dot: 'Circle',
+  'extra-rounded': 'Rounded',
+}
 const CORNER_DOT_LABELS: Record<CornerDotType, string> = { square: 'Square', dot: 'Circle' }
 
 export function DotsSection() {
@@ -52,7 +56,12 @@ export function CornersSection() {
             key={t}
             label={`Frame: ${SQUARE_LABELS[t]}`}
             selected={square.type === t}
-            onSelect={() => updateStyle((s) => ({ ...s, corners: { ...s.corners, square: { ...s.corners.square, type: t } } }))}
+            onSelect={() =>
+              updateStyle((s) => ({
+                ...s,
+                corners: { ...s.corners, square: { ...s.corners.square, type: t } },
+              }))
+            }
             focus="corner"
             options={{ cornersSquareOptions: { type: t }, dotsOptions: { color: '#c5cad1' } }}
           />
@@ -65,9 +74,18 @@ export function CornersSection() {
             key={t}
             label={`Inner: ${CORNER_DOT_LABELS[t]}`}
             selected={dot.type === t}
-            onSelect={() => updateStyle((s) => ({ ...s, corners: { ...s.corners, dot: { ...s.corners.dot, type: t } } }))}
+            onSelect={() =>
+              updateStyle((s) => ({
+                ...s,
+                corners: { ...s.corners, dot: { ...s.corners.dot, type: t } },
+              }))
+            }
             focus="corner"
-            options={{ cornersDotOptions: { type: t }, dotsOptions: { color: '#c5cad1' }, cornersSquareOptions: { color: '#c5cad1' } }}
+            options={{
+              cornersDotOptions: { type: t },
+              dotsOptions: { color: '#c5cad1' },
+              cornersSquareOptions: { color: '#c5cad1' },
+            }}
           />
         ))}
       </div>

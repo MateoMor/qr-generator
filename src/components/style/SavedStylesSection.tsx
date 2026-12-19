@@ -52,7 +52,9 @@ export function SavedStylesSection() {
         )}
 
         {list.length === 0 ? (
-          <p className="hint">No saved styles yet. Styles keep shape, colors, logo and size, never the content.</p>
+          <p className="hint">
+            No saved styles yet. Styles keep shape, colors, logo and size, never the content.
+          </p>
         ) : (
           <ul className="saved-list" aria-label="Saved styles">
             {list.map((s) => (
@@ -62,7 +64,8 @@ export function SavedStylesSection() {
                     className="input-with-button grow"
                     onSubmit={(e) => {
                       e.preventDefault()
-                      if (renaming.name.trim()) apply(storage.renameSaved(s.id, renaming.name.trim()))
+                      if (renaming.name.trim())
+                        apply(storage.renameSaved(s.id, renaming.name.trim()))
                       setRenaming(null)
                     }}
                   >
@@ -96,13 +99,22 @@ export function SavedStylesSection() {
                         >
                           Yes, delete
                         </button>
-                        <button type="button" className="btn small ghost" onClick={() => setConfirmDelete(null)}>
+                        <button
+                          type="button"
+                          className="btn small ghost"
+                          onClick={() => setConfirmDelete(null)}
+                        >
                           Cancel
                         </button>
                       </span>
                     ) : (
                       <span className="button-row">
-                        <button type="button" className="btn small" onClick={() => replaceStyle(s.style)} aria-label={`Apply ${s.name}`}>
+                        <button
+                          type="button"
+                          className="btn small"
+                          onClick={() => replaceStyle(s.style)}
+                          aria-label={`Apply ${s.name}`}
+                        >
                           Apply
                         </button>
                         <button

@@ -7,7 +7,7 @@ import { ScanStatus } from './ScanStatus'
 import './preview.css'
 
 export function PreviewPanel() {
-  const { text, state, capacity } = useApp()
+  const { previewText: text, state, capacity } = useApp()
   const ref = useRef<HTMLDivElement>(null)
   useQrPreview(ref, text, state.style)
   const scan = useScanTest(text, state.style, capacity)

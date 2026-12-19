@@ -32,7 +32,9 @@ export async function renderBlob(
   const qr = new QRCodeStyling(options)
   const data = await qr.getRawData(ext)
   if (!data) return null
-  return data instanceof Blob ? data : new Blob([new Uint8Array(data)], { type: ext === 'png' ? 'image/png' : 'image/svg+xml' })
+  return data instanceof Blob
+    ? data
+    : new Blob([new Uint8Array(data)], { type: ext === 'png' ? 'image/png' : 'image/svg+xml' })
 }
 
 export function downloadBlob(blob: Blob, filename: string) {

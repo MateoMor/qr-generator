@@ -15,7 +15,9 @@ test.describe('phone', () => {
     const controls = await page.locator('.controls-col').boundingBox()
     const preview = await page.locator('.preview-col').boundingBox()
     expect(preview!.y).toBeLessThan(controls!.y)
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    )
     expect(overflow).toBe(false)
   })
 })

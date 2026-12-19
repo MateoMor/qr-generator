@@ -1,6 +1,14 @@
 import { useId, useState, type ReactNode } from 'react'
 
-export function Field({ label, hint, children }: { label: string; hint?: ReactNode; children: (id: string) => ReactNode }) {
+export function Field({
+  label,
+  hint,
+  children,
+}: {
+  label: string
+  hint?: ReactNode
+  children: (id: string) => ReactNode
+}) {
   const id = useId()
   return (
     <div className="field">
@@ -22,12 +30,27 @@ type TextProps = {
   autoFocus?: boolean
 }
 
-export function TextInput({ label, value, onChange, placeholder, type = 'text', multiline, hint, autoFocus }: TextProps) {
+export function TextInput({
+  label,
+  value,
+  onChange,
+  placeholder,
+  type = 'text',
+  multiline,
+  hint,
+  autoFocus,
+}: TextProps) {
   return (
     <Field label={label} hint={hint}>
       {(id) =>
         multiline ? (
-          <textarea id={id} value={value} placeholder={placeholder} rows={4} onChange={(e) => onChange(e.target.value)} />
+          <textarea
+            id={id}
+            value={value}
+            placeholder={placeholder}
+            rows={4}
+            onChange={(e) => onChange(e.target.value)}
+          />
         ) : (
           <input
             id={id}
@@ -45,7 +68,15 @@ export function TextInput({ label, value, onChange, placeholder, type = 'text', 
   )
 }
 
-export function PasswordInput({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+export function PasswordInput({
+  label,
+  value,
+  onChange,
+}: {
+  label: string
+  value: string
+  onChange: (v: string) => void
+}) {
   const [shown, setShown] = useState(false)
   return (
     <Field label={label}>
@@ -59,7 +90,12 @@ export function PasswordInput({ label, value, onChange }: { label: string; value
             spellCheck={false}
             onChange={(e) => onChange(e.target.value)}
           />
-          <button type="button" className="btn ghost small" onClick={() => setShown((s) => !s)} aria-pressed={shown}>
+          <button
+            type="button"
+            className="btn ghost small"
+            onClick={() => setShown((s) => !s)}
+            aria-pressed={shown}
+          >
             {shown ? 'Hide' : 'Show'}
           </button>
         </div>
@@ -94,7 +130,15 @@ export function Select<T extends string>({
   )
 }
 
-export function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+export function Toggle({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string
+  checked: boolean
+  onChange: (v: boolean) => void
+}) {
   return (
     <label className="toggle">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
@@ -123,13 +167,18 @@ export function Slider({
   hint?: ReactNode
 }) {
   return (
-    <Field
-      label={label}
-      hint={hint}
-    >
+    <Field label={label} hint={hint}>
       {(id) => (
         <div className="slider">
-          <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} />
+          <input
+            id={id}
+            type="range"
+            min={min}
+            max={max}
+            step={step}
+            value={value}
+            onChange={(e) => onChange(Number(e.target.value))}
+          />
           <output htmlFor={id}>{format(value)}</output>
         </div>
       )}

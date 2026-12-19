@@ -87,7 +87,9 @@ for (const c of cases) {
     await page.goto('/')
     await page.getByRole('tab', { name: c.tab, exact: true }).click()
     await c.fill(page)
-    await expect(page.getByTestId('scan-level')).toHaveAttribute('data-level', 'ok', { timeout: 15_000 })
+    await expect(page.getByTestId('scan-level')).toHaveAttribute('data-level', 'ok', {
+      timeout: 15_000,
+    })
 
     const [download] = await Promise.all([
       page.waitForEvent('download'),
@@ -100,7 +102,9 @@ for (const c of cases) {
   })
 }
 
-test('styled code with logo, gradient and rounded dots still round-trips', async ({ page }, info) => {
+test('styled code with logo, gradient and rounded dots still round-trips', async ({
+  page,
+}, info) => {
   await page.goto('/')
   await tb(page, 'Website URL').fill('https://example.com/styled')
   await page.getByRole('button', { name: 'Classy rounded' }).click()
@@ -108,8 +112,13 @@ test('styled code with logo, gradient and rounded dots still round-trips', async
   await page.getByLabel('Gradient', { exact: true }).check()
   await page.getByRole('button', { name: 'Logo', exact: true }).click()
   await page.getByRole('button', { name: 'Icon: Instagram' }).click()
-  await expect(page.getByTestId('scan-level')).toHaveAttribute('data-level', 'ok', { timeout: 15_000 })
-  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download PNG' }).click()])
+  await expect(page.getByTestId('scan-level')).toHaveAttribute('data-level', 'ok', {
+    timeout: 15_000,
+  })
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Download PNG' }).click(),
+  ])
   const path = info.outputPath('styled.png')
   await download.saveAs(path)
   expect(await decodeFile(path)).toBe('https://example.com/styled')
@@ -119,7 +128,10 @@ test('SVG download is an SVG at the chosen export size', async ({ page }, info) 
   await page.goto('/')
   await tb(page, 'Website URL').fill('example.com')
   await page.getByLabel('Export size', { exact: true }).selectOption('512')
-  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'SVG' }).click()])
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'SVG' }).click(),
+  ])
   expect(download.suggestedFilename()).toMatch(/\.svg$/)
   const path = info.outputPath('qr.svg')
   await download.saveAs(path)
@@ -140,7 +152,9 @@ test('risky designs warn but downloads stay enabled', async ({ page }) => {
   await tb(page, 'Website URL').fill('example.com')
   await page.getByRole('button', { name: 'Colors', exact: true }).click()
   await tb(page, 'Dots').fill('#999999')
-  await expect(page.getByTestId('scan-level')).toHaveAttribute('data-level', /warn|fail/, { timeout: 15_000 })
+  await expect(page.getByTestId('scan-level')).toHaveAttribute('data-level', /warn|fail/, {
+    timeout: 15_000,
+  })
   await expect(page.getByText(/Low contrast/)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Download PNG' })).toBeEnabled()
 })
@@ -153,6 +167,8 @@ test('oversized logo at error correction L is flagged', async ({ page }) => {
   await page.getByLabel('Logo size').fill('0.5')
   await page.getByRole('button', { name: 'Size & quality', exact: true }).click()
   await page.getByRole('radio', { name: 'L', exact: true }).check({ force: true })
-  await expect(page.getByTestId('scan-level')).toHaveAttribute('data-level', /warn|fail/, { timeout: 15_000 })
+  await expect(page.getByTestId('scan-level')).toHaveAttribute('data-level', /warn|fail/, {
+    timeout: 15_000,
+  })
   await expect(page.getByText(/Logo is larger than is safe/)).toBeVisible()
 })

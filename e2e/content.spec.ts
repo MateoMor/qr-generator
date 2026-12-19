@@ -5,7 +5,9 @@ test('typing a URL renders the preview and scans OK', async ({ page }) => {
   await expect(page.getByText('Enter some content to see your QR code.')).toBeVisible()
   await page.getByLabel('Website URL').fill('example.com')
   await expect(page.getByTestId('preview').locator('svg')).toBeVisible()
-  await expect(page.getByTestId('scan-level')).toHaveAttribute('data-level', 'ok', { timeout: 15_000 })
+  await expect(page.getByTestId('scan-level')).toHaveAttribute('data-level', 'ok', {
+    timeout: 15_000,
+  })
   await expect(page.getByTestId('capacity')).toContainText('simple')
 })
 

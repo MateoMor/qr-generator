@@ -20,9 +20,17 @@ export function DownloadButtons({ disabled }: { disabled: boolean }) {
   const run = async (kind: 'png' | 'svg' | 'copy') => {
     setBusy(kind)
     try {
-      const blob = await renderBlob(text, state.style, state.exportSize, kind === 'svg' ? 'svg' : 'png')
+      const blob = await renderBlob(
+        text,
+        state.style,
+        state.exportSize,
+        kind === 'svg' ? 'svg' : 'png',
+      )
       if (!blob) throw new Error('render failed')
-      if (kind === 'copy') setToast((await copyPng(blob)) ? 'Copied to clipboard' : 'Couldn’t copy. Try downloading instead.')
+      if (kind === 'copy')
+        setToast(
+          (await copyPng(blob)) ? 'Copied to clipboard' : 'Couldn’t copy. Try downloading instead.',
+        )
       else downloadBlob(blob, qrFilename(state.type, kind))
     } catch {
       setToast('Something went wrong creating the image.')
@@ -33,15 +41,30 @@ export function DownloadButtons({ disabled }: { disabled: boolean }) {
 
   return (
     <div className="downloads">
-      <button type="button" className="btn primary" disabled={disabled || busy !== null} onClick={() => run('png')}>
+      <button
+        type="button"
+        className="btn primary"
+        disabled={disabled || busy !== null}
+        onClick={() => run('png')}
+      >
         {busy === 'png' ? 'Preparing…' : 'Download PNG'}
       </button>
       <div className="downloads-row">
-        <button type="button" className="btn" disabled={disabled || busy !== null} onClick={() => run('svg')}>
+        <button
+          type="button"
+          className="btn"
+          disabled={disabled || busy !== null}
+          onClick={() => run('svg')}
+        >
           {busy === 'svg' ? 'Preparing…' : 'SVG'}
         </button>
         {copySupported && (
-          <button type="button" className="btn" disabled={disabled || busy !== null} onClick={() => run('copy')}>
+          <button
+            type="button"
+            className="btn"
+            disabled={disabled || busy !== null}
+            onClick={() => run('copy')}
+          >
             {busy === 'copy' ? 'Copying…' : 'Copy'}
           </button>
         )}

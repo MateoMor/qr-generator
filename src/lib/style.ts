@@ -5,11 +5,23 @@ export type DotType = 'square' | 'dots' | 'rounded' | 'extra-rounded' | 'classy'
 export type CornerSquareType = 'square' | 'dot' | 'extra-rounded'
 export type CornerDotType = 'square' | 'dot'
 
-export const DOT_TYPES: DotType[] = ['square', 'dots', 'rounded', 'extra-rounded', 'classy', 'classy-rounded']
+export const DOT_TYPES: DotType[] = [
+  'square',
+  'dots',
+  'rounded',
+  'extra-rounded',
+  'classy',
+  'classy-rounded',
+]
 export const CORNER_SQUARE_TYPES: CornerSquareType[] = ['square', 'dot', 'extra-rounded']
 export const CORNER_DOT_TYPES: CornerDotType[] = ['square', 'dot']
 
-export type GradientSpec = { type: 'linear' | 'radial'; rotationDeg: number; from: string; to: string }
+export type GradientSpec = {
+  type: 'linear' | 'radial'
+  rotationDeg: number
+  from: string
+  to: string
+}
 
 export type Logo = {
   src: string
@@ -69,7 +81,12 @@ function toGradient(g: GradientSpec) {
   }
 }
 
-export function toQrCodeStylingOptions(style: Style, text: string, sizePx: number, modules: number): Options {
+export function toQrCodeStylingOptions(
+  style: Style,
+  text: string,
+  sizePx: number,
+  modules: number,
+): Options {
   const dotGradient = style.dots.gradient ? toGradient(style.dots.gradient) : undefined
   const corner = <T extends string>(type: T, color: string | null) =>
     color === null
@@ -90,7 +107,9 @@ export function toQrCodeStylingOptions(style: Style, text: string, sizePx: numbe
     },
     cornersSquareOptions: corner(style.corners.square.type, style.corners.square.color),
     cornersDotOptions: corner(style.corners.dot.type, style.corners.dot.color),
-    backgroundOptions: { color: style.background.transparent ? 'rgba(0,0,0,0)' : style.background.color },
+    backgroundOptions: {
+      color: style.background.transparent ? 'rgba(0,0,0,0)' : style.background.color,
+    },
     ...(style.logo
       ? {
           image: style.logo.src,
